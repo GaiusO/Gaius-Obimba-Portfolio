@@ -6,21 +6,9 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
 @media(max-width:800px){section{padding:75px 7%}.hero{grid-template-columns:1fr}.graphic{height:260px}.about{display:block}.about>p:last-of-type{margin-top:15px}.project{grid-template-columns:1fr}.art{min-height:260px}.skills{grid-template-columns:1fr}.skills .eyebrow,.skills h2,.skills>.note{grid-column:1}.copy{padding:26px}.hero{min-height:auto}}@media(max-width:500px){header{padding:0 5%}nav{gap:13px;font-size:.72rem}nav a:first-child{display:none}section{padding:65px 6%}h1{font-size:2.8rem}.graphic:before{width:300px}.graphic:after{width:330px}.chip{transform:scale(.85)}footer{padding:20px 6%;flex-direction:column;gap:7px}}
 
 
-/* Accessibility and responsive refinements */
-.skip-link{position:absolute;left:12px;top:-60px;z-index:20;background:var(--mint);color:#07130f;padding:10px 14px;border-radius:4px;font-weight:800}
-.skip-link:focus{top:12px}
-a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:3px}
-.btn{transition:transform .18s ease,background-color .18s ease}
-.btn:focus-visible{outline:2px solid var(--text);outline-offset:4px}
-.about{grid-template-columns:1fr 1fr;gap:28px 8%}
-.about>p{grid-column:auto!important;grid-row:auto!important;margin:0!important}
-.project-kicker{font:.65rem 'DM Mono',monospace;letter-spacing:.12em;color:#9aadb4;margin:0}
-@media(max-width:800px){.about{grid-template-columns:1fr;gap:14px}}
-@media(max-width:500px){
-  nav{gap:clamp(8px,2.2vw,13px);font-size:.68rem}
-  nav a:first-child{display:inline}
-  header{padding:0 4%}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
+/* Robot arm driver board project image gallery */
+.arm-gallery{min-height:360px;padding:14px;display:grid;grid-template-rows:1fr 1fr;gap:12px;background:#101b23;border-right:1px solid var(--line)}
+.arm-gallery figure{min-height:0;margin:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);background:#0b1015}
+.arm-gallery img{display:block;width:100%;height:0;min-height:0;flex:1 1 auto;object-fit:contain;background:#0b1015}
+.arm-gallery figcaption{padding:6px 9px;color:var(--muted);font:.58rem 'DM Mono',monospace;letter-spacing:.06em;border-top:1px solid var(--line)}
+@media(max-width:800px){.arm-gallery{min-height:0;grid-template-columns:1fr;grid-template-rows:auto auto;border-right:0}.arm-gallery figure{min-height:190px}.arm-gallery img{height:190px;flex:0 0 190px}}
