@@ -17,11 +17,25 @@
 <article class="project"><div class="art pcb"><span>PCB DESIGN / AVIONICS</span><div class="board">FLIGHT COMPUTER</div></div><div class="copy"><label>01 — HARDWARE DESIGN · IN PROGRESS</label><h3>Avionics Flight Computer</h3><p class="org">UBSEDS · September 2026–Present</p><p>Collaborating on a multilayer flight-computer PCB for an L3 hybrid-propulsion rocket, with design considerations for high-vibration aerospace environments.</p><h4>My contributions</h4><ul><li>Performed PCB layout and component selection for the flight-computer design.</li><li>Worked on high-speed storage interfaces involving PSRAM, NOR Flash, and SDIO microSD.</li><li>Applied signal-integrity practices including impedance matching, decoupling, and trace-length tuning.</li><li>Contributed to sensor-interface circuit design involving an IMU and barometer using SPI.</li></ul><p class="note">Ongoing project. Fabrication, assembly, and board bring-up are not represented as completed work.</p><div class="tags">Altium · PCB Layout · SPI · Signal Integrity · Component Selection</div></div></article>
 <article class="project"><div class="arm-gallery" aria-label="Robot arm driver board design images">
   <figure>
-    <img src="images/arm-driver-board.png" alt="3D render of the Space Bulls robot arm driver PCB layout">
+    <button class="image-zoom-trigger" type="button"
+      data-full-image="images/arm-driver-board.png"
+      data-image-alt="3D render of the Space Bulls robot arm driver PCB layout"
+      data-image-caption="PCB layout / 3D board view"
+      aria-label="Enlarge PCB layout image">
+      <img src="images/arm-driver-board.png" alt="3D render of the Space Bulls robot arm driver PCB layout">
+      <span class="zoom-hint" aria-hidden="true">Click to enlarge <span>↗</span></span>
+    </button>
     <figcaption>PCB layout / 3D board view</figcaption>
   </figure>
   <figure>
-    <img src="images/differential-receiver-schematic.png" alt="Differential receiver schematic for the robot arm motor encoder signals">
+    <button class="image-zoom-trigger" type="button"
+      data-full-image="images/differential-receiver-schematic.png"
+      data-image-alt="Differential receiver schematic for the robot arm motor encoder signals"
+      data-image-caption="Motor encoder receiver schematic"
+      aria-label="Enlarge motor encoder receiver schematic">
+      <img src="images/differential-receiver-schematic.png" alt="Differential receiver schematic for the robot arm motor encoder signals">
+      <span class="zoom-hint" aria-hidden="true">Click to enlarge <span>↗</span></span>
+    </button>
     <figcaption>Motor encoder receiver schematic</figcaption>
   </figure>
 </div><div class="copy"><label>02 — HARDWARE DESIGN · IN PROGRESS</label><h3>Robot Arm Driver Board</h3><p class="org">UB Space Bulls · September 2026–Present</p><p>Co-designed a four-layer PCB for controlling encoded motors on a competition robot arm.</p><h4>My contributions</h4><ul><li>Performed PCB layout and component selection for the motor driver board.</li><li>Designed motor-encoder receiver circuitry interfacing with an STM32 Nucleo microcontroller.</li><li>Applied impedance matching and decoupling practices to address signal reflections, crosstalk, and noise.</li></ul><p class="note">Collaborative team project; descriptions focus on my individual design contributions.</p><div class="tags">Altium · 4-Layer PCB · STM32 · Encoder Interfaces</div></div></article>
@@ -35,4 +49,48 @@
 <div><h3>CAD & Design Tools</h3><p>Onshape · OpenSCAD</p></div></div><p class="note">Skills reflect tools and concepts used in coursework, research, or project work; depth of experience varies by item.</p></section>
 <section id="contact" class="contact"><p class="eyebrow">04 / CONTACT</p><h2>Let's build something <em>meaningful.</em></h2><p>I'm interested in Spring and Summer 2027 internships in embedded systems, robotics, and hardware/PCB design.</p><a class="btn" href="mailto:gaiusobimba@gmail.com">Email me</a> <a class="btn outline" href="https://www.linkedin.com/in/gaius-obimba/" target="_blank" rel="noopener">LinkedIn ↗</a></section>
 </main><footer><span>© 2026 Gaius Obimba</span><span>Engineering portfolio</span><a href="#top">Back to top ↑</a></footer>
-</body></html>
+
+<dialog class="image-lightbox" id="image-lightbox" aria-label="Enlarged project image">
+  <div class="lightbox-toolbar">
+    <p id="lightbox-caption">Project image</p>
+    <button class="lightbox-close" type="button" aria-label="Close enlarged image">Close <span aria-hidden="true">×</span></button>
+  </div>
+  <img id="lightbox-image" src="" alt="">
+  <p class="lightbox-help">Press Escape or select Close to return to the project.</p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('image-lightbox');
+  const enlargedImage = document.getElementById('lightbox-image');
+  const caption = document.getElementById('lightbox-caption');
+  const closeButton = dialog.querySelector('.lightbox-close');
+
+  document.querySelectorAll('.image-zoom-trigger').forEach((button) => {
+    button.addEventListener('click', () => {
+      const thumbnail = button.querySelector('img');
+      enlargedImage.dataset.lastImage = button.dataset.fullImage;\n      enlargedImage.src = button.dataset.fullImage;
+      enlargedImage.alt = button.dataset.imageAlt || thumbnail.alt;
+      caption.textContent = button.dataset.imageCaption || thumbnail.alt;
+      dialog.showModal();
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    enlargedImage.removeAttribute('src');
+    const lastTrigger = document.activeElement;
+    if (lastTrigger && lastTrigger.classList.contains('lightbox-close')) {
+      document.querySelectorAll('.image-zoom-trigger').forEach((button) => {
+        if (button.dataset.fullImage === enlargedImage.dataset.lastImage) button.focus();
+      });
+    }
+  });
+})();
+</script>
+\n</body></html>
