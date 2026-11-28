@@ -63,14 +63,21 @@
   const dialog = document.getElementById('image-lightbox');
   const enlargedImage = document.getElementById('lightbox-image');
   const caption = document.getElementById('lightbox-caption');
-  const closeButton = dialog.querySelector('.lightbox-close');
+  const closeButton = dialog ? dialog.querySelector('.lightbox-close') : null;
+
+  if (!dialog || !enlargedImage || !caption || !closeButton || typeof dialog.showModal !== 'function') {
+    return;
+  }
+
+  let opener = null;
 
   document.querySelectorAll('.image-zoom-trigger').forEach((button) => {
     button.addEventListener('click', () => {
+      opener = button;
       const thumbnail = button.querySelector('img');
-      enlargedImage.dataset.lastImage = button.dataset.fullImage;\n      enlargedImage.src = button.dataset.fullImage;
-      enlargedImage.alt = button.dataset.imageAlt || thumbnail.alt;
-      caption.textContent = button.dataset.imageCaption || thumbnail.alt;
+      enlargedImage.src = button.dataset.fullImage;
+      enlargedImage.alt = button.dataset.imageAlt || (thumbnail ? thumbnail.alt : '');
+      caption.textContent = button.dataset.imageCaption || enlargedImage.alt;
       dialog.showModal();
       closeButton.focus();
     });
@@ -79,16 +86,15 @@
   closeButton.addEventListener('click', () => dialog.close());
 
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) {
+      dialog.close();
+    }
   });
 
   dialog.addEventListener('close', () => {
     enlargedImage.removeAttribute('src');
-    const lastTrigger = document.activeElement;
-    if (lastTrigger && lastTrigger.classList.contains('lightbox-close')) {
-      document.querySelectorAll('.image-zoom-trigger').forEach((button) => {
-        if (button.dataset.fullImage === enlargedImage.dataset.lastImage) button.focus();
-      });
+    if (opener) {
+      opener.focus();
     }
   });
 })();
