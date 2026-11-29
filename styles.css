@@ -114,3 +114,44 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
 @media(prefers-reduced-motion:reduce){
   .zoom-hint{transition:none}
 }
+
+
+/* 8-bit ripple-carry adder project photo — preserve its panoramic proportions */
+.adder-photo-stage{
+  min-height:230px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  background:#101923;
+  border-right:1px solid var(--line);
+}
+.adder-photo-trigger{
+  display:flex;
+  flex:0 1 auto;
+  height:auto;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  background:#080d12;
+}
+.adder-photo-trigger img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:300px;
+  object-fit:contain;
+}
+.adder-photo-caption{
+  margin:0;
+  padding:6px 9px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font:.58rem 'DM Mono',monospace;
+  letter-spacing:.06em;
+}
+@media(max-width:800px){
+  .adder-photo-stage{min-height:0;border-right:0}
+  .adder-photo-trigger img{max-height:none}
+}
