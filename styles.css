@@ -201,3 +201,54 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
   .flight-gallery figure{min-height:220px}
   .flight-schematic-trigger{height:220px;flex:0 0 220px}
 }
+
+
+/* Four individually enlarged sensor-interface schematic panels */
+.flight-gallery{
+  min-height:0;
+  padding:14px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-content:start;
+  background:#101b23;
+  border-right:1px solid var(--line);
+}
+.flight-gallery figure{
+  min-width:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#0b1015;
+}
+.flight-schematic-trigger{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:190px;
+  min-height:0;
+  padding:8px;
+  background:#080d12;
+}
+.flight-schematic-trigger img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#080d12;
+}
+.flight-gallery figcaption{
+  min-height:32px;
+  padding:8px 9px;
+  color:var(--muted);
+  font:.58rem 'DM Mono',monospace;
+  letter-spacing:.04em;
+  border-top:1px solid var(--line);
+}
+@media(max-width:800px){
+  .flight-gallery{grid-template-columns:1fr;border-right:0}
+  .flight-schematic-trigger{height:220px}
+}
