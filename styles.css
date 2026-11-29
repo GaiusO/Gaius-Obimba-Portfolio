@@ -155,3 +155,49 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
   .adder-photo-stage{min-height:0;border-right:0}
   .adder-photo-trigger img{max-height:none}
 }
+
+
+/* Avionics flight-computer schematic image */
+.flight-gallery{
+  min-height:360px;
+  padding:14px;
+  display:grid;
+  grid-template-rows:1fr;
+  background:#101b23;
+  border-right:1px solid var(--line);
+}
+.flight-gallery figure{
+  min-height:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#0b1015;
+}
+.flight-schematic-trigger{
+  min-height:0;
+  flex:1 1 auto;
+  height:100%;
+}
+.flight-schematic-trigger img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  flex:1 1 auto;
+  object-fit:contain;
+  background:#0b1015;
+}
+.flight-gallery figcaption{
+  padding:6px 9px;
+  color:var(--muted);
+  font:.58rem 'DM Mono',monospace;
+  letter-spacing:.06em;
+  border-top:1px solid var(--line);
+}
+@media(max-width:800px){
+  .flight-gallery{min-height:0;border-right:0}
+  .flight-gallery figure{min-height:220px}
+  .flight-schematic-trigger{height:220px;flex:0 0 220px}
+}
