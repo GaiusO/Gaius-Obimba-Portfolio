@@ -254,12 +254,13 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
 }
 
 /* Autonomous pursuit robot — PID heading-control demonstration video */
-.robot-video-panel{min-width:0;min-height:360px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:#080d12;border-right:1px solid var(--line)}
-.robot-demo-video{display:block;width:100%;max-height:520px;aspect-ratio:9 / 16;object-fit:contain;background:#000}
+.robot-project{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.robot-video-panel{min-width:0;min-height:0;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:#080d12;border-right:1px solid var(--line)}
+.robot-demo-video{display:block;width:100%;max-height:320px;aspect-ratio:16 / 9;object-fit:contain;background:#000}
 .robot-video-title{margin:0;color:#d8e6e8;font:.67rem 'DM Mono',monospace;line-height:1.6}
 .robot-video-caption{margin:0;color:var(--muted);font:.6rem 'DM Mono',monospace}
 .video-explainer{border-left:2px solid var(--mint);padding-left:12px}
-@media(max-width:800px){.robot-video-panel{min-height:0;border-right:0}.robot-demo-video{max-height:560px}}
+@media(max-width:800px){.robot-project{grid-template-columns:1fr}.robot-video-panel{min-height:0;border-right:0}.robot-demo-video{max-height:280px}}
 
 /* Heading-control video title */
 .video-heading{
@@ -267,21 +268,4 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
   color:var(--text);
   font-size:1rem;
   line-height:1.4;
-}
-/* About section overlap fix
-   Add this at the END of styles.css so it overrides the earlier rule. */
-
-@media (min-width: 801px) {
-  .about > p:last-of-type {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 0;
-  }
-}
-
-/* Keep the paragraphs comfortably spaced when the layout stacks on mobile. */
-@media (max-width: 800px) {
-  .about > p:last-of-type {
-    margin-top: 15px;
-  }
 }
