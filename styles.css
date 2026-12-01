@@ -268,3 +268,20 @@ h2{font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.15;letter-spacing:-.06em;mar
   font-size:1rem;
   line-height:1.4;
 }
+/* About section overlap fix
+   Add this at the END of styles.css so it overrides the earlier rule. */
+
+@media (min-width: 801px) {
+  .about > p:last-of-type {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+}
+
+/* Keep the paragraphs comfortably spaced when the layout stacks on mobile. */
+@media (max-width: 800px) {
+  .about > p:last-of-type {
+    margin-top: 15px;
+  }
+}
